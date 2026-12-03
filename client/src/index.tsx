@@ -4,6 +4,7 @@ import { Login } from "./parts/Login";
 import PartCreate from "./routes/partCreate";
 import { HashRouter, Navigate, Outlet, Routes, Route } from "react-router-dom";
 import HomeRouter from "./routes/homeRouter";
+import PartLookup from "./routes/partLookup";
 
 const rootElement = document.getElementById("root") as HTMLElement;
 const root = ReactDOM.createRoot(rootElement);
@@ -54,7 +55,7 @@ function App(): React.ReactElement {
 						TODO /partlookup: mount PartLookupPage. It calls searchParts() and getPartFilterOptions().
 						TODO /part/:partID: mount PartPage. It calls getPart().
 					*/}
-					<Route path="/partlookup" />
+					<Route path="/partlookup" element={<PartLookup title="Part Lookup"/>}/>
 					<Route path="/part/create" element={<PartCreate />} />
 					<Route path="/part/:partID" />
 					<Route path="/part/:partID/edit" />

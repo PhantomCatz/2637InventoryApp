@@ -8,12 +8,18 @@ const SERVER_MISSING = "Server address is not set. Check the client .env.";
 const REQUEST_FAILED = "Could not complete the part request.";
 const UNEXPECTED = "The server returned an unexpected response.";
 
+const API_PREFIX = "/api";
+
 function apiUrl(path: string): string {
 	const base = Constants.SERVER_ADDRESS;
 	if (base === undefined || base.trim() === "") {
 		throw new Error(SERVER_MISSING);
 	}
-	const origin = base.endsWith("/") ? base.slice(0, -1) : base;
+	const trimmed = base.trim().replace(/\/+$/, "");
+	const origin =
+		trimmed.endsWith(API_PREFIX) && path.startsWith(`${API_PREFIX}/`)
+			? trimmed.slice(0, -API_PREFIX.length)
+			: trimmed;
 	return `${origin}${path}`;
 }
 

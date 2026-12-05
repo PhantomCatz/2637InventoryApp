@@ -45,13 +45,23 @@ app.use(
 	}),
 );
 
-app.use((_request, response, next) => {
+const NO_CONTENT = 204;
+
+app.use((request, response, next) => {
 	//TODO: should this be removed?
 	response.header("Access-Control-Allow-Origin", "*");
 	response.header(
 		"Access-Control-Allow-Headers",
 		"Origin, X-Requested-With, Content-Type, Accept",
 	);
+	response.header(
+		"Access-Control-Allow-Methods",
+		"GET, POST, PUT, PATCH, DELETE, OPTIONS",
+	);
+	if (request.method === "OPTIONS") {
+		response.sendStatus(NO_CONTENT);
+		return;
+	}
 	next();
 });
 
